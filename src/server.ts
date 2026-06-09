@@ -34,7 +34,7 @@ import qcRoutes from "./routes/qc.routes.js";
 const publicDir = path.join(process.cwd(), "public");
 app.use(express.static(publicDir));
 app.use("/uploads", express.static(path.join(process.cwd(), "public/uploads")));
-app.use(express.static(path.join(process.cwd(), "../inventry/dist")));
+
 export type AppType = typeof app; export const server = createServer(app);
 app.use(responseHandler);
 app.use(express.json());
@@ -50,10 +50,13 @@ const initialize = () => {
 initialize();
 
 initializeServer({ server });
-
 app.get("/", (_: Request, res: ExpressResponse) => {
-  res.sendFile(path.join(process.cwd(), "../inventry/dist/index.html"));
+  return res.status(200).json({
+    success: true,
+    message: "Pradhan Inventory Backend API is running",
+  });
 });
+
 
 
 app.set("trust proxy", true);
@@ -84,7 +87,11 @@ app.get("*", (req: Request, res: ExpressResponse, next) => {
   if (req.path.startsWith("/api")) {
     return next();
   }
-  res.sendFile(path.join(process.cwd(), "../inventry/dist/index.html"));
+
+  return res.status(404).json({
+    success: false,
+    message: "Route not found",
+  });
 });
 
 app.use(notFoundMiddleware);
