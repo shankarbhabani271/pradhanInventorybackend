@@ -1379,6 +1379,12 @@ router4.put("/:id", updateProductMenu);
 router4.delete("/:id", deleteProductMenu);
 var productmenu_routes_default = router4;
 var router5 = express12.Router();
+router5.get("/test", (req, res) => {
+  res.json({
+    success: true,
+    message: "Auth route working"
+  });
+});
 router5.post("/login", loginController);
 var authRoutes_default = router5;
 dotenv.config();
